@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prosperar 360 · Treinamento de Atendimento WhatsApp — Setor de Eventos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy-deep:#0D1B2A;
+  --navy:#1B365D;
+  --gold:#D4A017;
+  --gray:#6B7177;
+  --gray-light:#E6E8EB;
+  --white:#FFFFFF;
+  --wa:#25d366;
+  --wa-dark:#075e54;
+  --bubble:#dcf8c6;
+  --bubble-ink:#1d2b20;
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--gray-light);
+  color:var(--navy-deep);
+  font-family:'Montserrat',sans-serif;
+  font-size:16px;
+  line-height:1.55;
+  min-height:100vh;
+}
+.wrap{position:relative;z-index:1;max-width:1060px;margin:0 auto;padding:0 20px 0}
+
+/* ---------- header ---------- */
+.topband{
+  background:var(--navy-deep);
+  color:var(--white);
+}
+.topband .wrap{padding:26px 20px 24px}
+header{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logomark{
+  width:58px;height:58px;border-radius:50%;
+  background:var(--white);
+  display:grid;place-items:center;
+  flex-shrink:0;
+  box-shadow:0 0 0 2px rgba(212,160,23,.35);
+}
+.logomark img{width:42px;height:auto;display:block}
+header h1{font-weight:800;font-size:clamp(1.1rem,3vw,1.45rem);letter-spacing:-.01em;line-height:1.2}
+header h1 b{color:var(--gold);font-weight:900}
+.header-sub{font-size:.72rem;color:#aeb9c9;text-transform:uppercase;letter-spacing:.16em;margin-top:5px;font-weight:600}
+.badge-sla{
+  margin-left:auto;font-size:.72rem;color:var(--navy-deep);background:var(--gold);
+  padding:8px 14px;border-radius:999px;font-weight:700;white-space:nowrap;letter-spacing:.04em;
+}
+.tagline{
+  margin-top:16px;padding-top:14px;border-top:1px solid rgba(230,232,235,.15);
+  font-size:.82rem;font-weight:600;color:#aeb9c9;
+}
+.tagline b{color:var(--white)}
+.tagline i{color:var(--gold);font-style:normal;font-weight:700}
+
+/* ---------- tabs ---------- */
+.tabs{display:flex;gap:8px;margin:24px 0 26px;flex-wrap:wrap}
+.tab{
+  font-family:'Montserrat',sans-serif;font-weight:700;font-size:.83rem;
+  background:var(--white);border:1.5px solid #d3d7dc;color:var(--gray);
+  padding:10px 18px;border-radius:999px;cursor:pointer;transition:.18s;
+}
+.tab:hover{color:var(--navy);border-color:var(--navy)}
+.tab.active{background:var(--navy-deep);color:var(--white);border-color:var(--navy-deep)}
+.tab:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.view{display:none}
+.view.active{display:block;animation:fadeUp .3s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .view.active{animation:none}
+  *{transition:none!important}
+}
+
+/* ---------- escolha de fluxo ---------- */
+.choose{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:28px}
+@media(max-width:720px){.choose{grid-template-columns:1fr}}
+.choice{
+  background:var(--white);border:1.5px solid #d3d7dc;border-radius:var(--radius);
+  padding:24px;cursor:pointer;text-align:left;transition:.18s;color:var(--navy-deep);
+  position:relative;overflow:hidden;font-family:'Montserrat',sans-serif;
+  box-shadow:0 1px 3px rgba(13,27,42,.06);
+}
+.choice::after{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--accent,var(--gold));
+}
+.choice[data-flow="b2b"]{--accent:var(--navy)}
+.choice:hover{transform:translateY(-2px);border-color:var(--accent,var(--gold));box-shadow:0 6px 18px rgba(13,27,42,.1)}
+.choice:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.choice.selected{border-color:var(--accent,var(--gold));background:#fbfbfc;box-shadow:inset 0 0 0 1px var(--accent,var(--gold))}
+.choice .kicker{font-size:.68rem;text-transform:uppercase;letter-spacing:.16em;color:var(--accent,var(--gold));margin-bottom:8px;font-weight:800}
+.choice h3{font-weight:900;font-size:1.25rem;margin-bottom:8px;color:var(--navy-deep)}
+.choice p{color:var(--gray);font-size:.88rem;font-weight:500}
+.choice .who{margin-top:12px;font-size:.74rem;color:var(--gray);font-weight:600;text-transform:lowercase;letter-spacing:.03em}
+
+/* ---------- diagnóstico rápido ---------- */
+.diagnose{background:var(--white);border:1.5px dashed #c8cdd3;border-radius:var(--radius);padding:18px 20px;margin-bottom:28px}
+.diagnose h4{font-weight:700;font-size:.95rem;margin-bottom:8px;color:var(--navy-deep)}
+.diagnose h4 b{color:var(--gold)}
+.diagnose ul{list-style:none;font-size:.87rem;color:var(--gray)}
+.diagnose li{padding:4px 0 4px 22px;position:relative;font-weight:500}
+.diagnose li::before{content:"↗";position:absolute;left:0;color:var(--gold);font-weight:900}
+.diagnose li strong{color:var(--navy-deep)}
+
+/* ---------- barra de progresso ---------- */
+.progress{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap}
+.px{
+  flex:1;min-width:26px;height:10px;border-radius:3px;background:#d3d7dc;
+  border:1px solid #c3c8ce;cursor:pointer;transition:.2s;position:relative;
+}
+.px.done{background:var(--accent-flow);border-color:var(--accent-flow)}
+.px.current{background:var(--navy-deep);border-color:var(--navy-deep);box-shadow:0 0 0 2px rgba(13,27,42,.15)}
+.px:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.flow[data-flow="final"]{--accent-flow:var(--gold)}
+.flow[data-flow="b2b"]{--accent-flow:var(--navy)}
+
+/* ---------- passo ---------- */
+.stepmeta{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;flex-wrap:wrap}
+.stepnum{font-size:.7rem;color:var(--accent-flow);text-transform:uppercase;letter-spacing:.16em;font-weight:800}
+.flow[data-flow="final"] .stepnum{color:#a87f0f}
+.steptitle{font-weight:900;font-size:clamp(1.15rem,2.6vw,1.5rem);color:var(--navy-deep)}
+.stepgoal{color:var(--gray);font-size:.92rem;margin-bottom:18px;max-width:70ch;font-weight:500}
+
+.stepgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:840px){.stepgrid{grid-template-columns:1fr}}
+
+/* telefone / whatsapp */
+.phone{
+  background:var(--white);border:1.5px solid #d3d7dc;border-radius:20px;overflow:hidden;
+  box-shadow:0 2px 8px rgba(13,27,42,.08);
+}
+.phone-top{
+  background:var(--wa-dark);padding:10px 14px;display:flex;align-items:center;gap:10px;
+}
+.avatar{width:30px;height:30px;border-radius:50%;background:var(--white);display:grid;place-items:center;overflow:hidden}
+.avatar img{width:22px;height:auto;display:block}
+.phone-top .pt-name{font-size:.85rem;font-weight:700;color:#fff}
+.phone-top .pt-status{font-size:.66rem;color:#9fd8c8;font-weight:500}
+.chat{
+  padding:16px 12px 18px;display:flex;flex-direction:column;gap:10px;
+  background:
+    repeating-linear-gradient(45deg, rgba(13,27,42,.02) 0 2px, transparent 2px 14px),
+    #eef1ee;
+  min-height:180px;
+}
+.bubble{
+  align-self:flex-end;background:var(--bubble);color:var(--bubble-ink);
+  border-radius:12px 12px 4px 12px;padding:10px 12px;max-width:92%;
+  font-size:.86rem;white-space:pre-line;box-shadow:0 1px 2px rgba(0,0,0,.12);font-weight:500;
+}
+.bubble.in{align-self:flex-start;background:var(--white);color:var(--navy-deep);border-radius:12px 12px 12px 4px}
+.bubble .tick{display:block;text-align:right;font-size:.6rem;color:#5b8f6e;margin-top:4px;font-weight:600}
+.phone-actions{padding:10px 12px;border-top:1px solid #e0e3e7;display:flex;gap:8px;flex-wrap:wrap;background:var(--white)}
+.copybtn{
+  font-family:'Montserrat',sans-serif;font-weight:700;font-size:.72rem;background:transparent;color:var(--wa-dark);
+  border:1.5px solid var(--wa-dark);border-radius:8px;padding:7px 12px;cursor:pointer;transition:.15s;
+}
+.copybtn:hover{background:var(--wa-dark);color:#fff}
+.copybtn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.copybtn.copied{background:var(--wa-dark);color:#fff}
+
+/* bastidor (cue sheet) */
+.cue{
+  background:var(--white);border:1.5px solid #d3d7dc;border-radius:var(--radius);
+  padding:16px 18px;font-size:.86rem;box-shadow:0 1px 3px rgba(13,27,42,.06);
+}
+.cue h5{font-size:.66rem;text-transform:uppercase;letter-spacing:.18em;color:var(--navy);margin-bottom:10px;display:flex;align-items:center;gap:8px;font-weight:800}
+.cue h5::before{content:"●";font-size:.6rem;color:var(--gold)}
+.cue ul{list-style:none}
+.cue li{padding:5px 0 5px 24px;position:relative;color:var(--gray);font-weight:500}
+.cue li strong{color:var(--navy-deep)}
+.cue li::before{content:"";position:absolute;left:2px;top:10px;width:11px;height:11px;border:1.5px solid #c3c8ce;border-radius:3px}
+.cue li.check::before{content:"✓";border:none;color:var(--gold);font-weight:900;top:4px;font-size:.85rem}
+.cue .alert{
+  margin-top:12px;background:rgba(212,160,23,.1);
+  border-left:3px solid var(--gold);padding:9px 12px;border-radius:0 8px 8px 0;
+  color:var(--navy-deep);font-size:.82rem;font-weight:500;
+}
+.cue .alert b{font-size:.64rem;text-transform:uppercase;letter-spacing:.12em;display:block;margin-bottom:3px;color:#a87f0f;font-weight:800}
+
+/* rota (branch) */
+.branch{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+@media(max-width:640px){.branch{grid-template-columns:1fr}}
+.branch button{
+  background:var(--white);border:1.5px solid #d3d7dc;border-radius:12px;padding:14px 16px;
+  color:var(--navy-deep);cursor:pointer;text-align:left;transition:.15s;font-family:'Montserrat',sans-serif;
+}
+.branch button:hover{border-color:var(--accent-flow)}
+.branch button.on{border-color:var(--accent-flow);background:#fbfbfc;box-shadow:inset 0 0 0 1px var(--accent-flow)}
+.branch button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.branch .bt{font-weight:800;font-size:.9rem}
+.branch .bd{font-size:.76rem;color:var(--gray);margin-top:3px;font-weight:500}
+
+/* navegação */
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:24px;flex-wrap:wrap}
+.nav button{
+  font-family:'Montserrat',sans-serif;font-weight:800;font-size:.85rem;padding:12px 24px;
+  border-radius:10px;cursor:pointer;transition:.15s;border:1.5px solid #c3c8ce;
+  background:var(--white);color:var(--navy-deep);letter-spacing:.02em;
+}
+.nav button.primary{background:var(--navy-deep);border-color:var(--navy-deep);color:var(--white)}
+.nav button.primary:hover{background:var(--navy)}
+.nav button:hover{transform:translateY(-1px)}
+.nav button:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.nav button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* ---------- situações ---------- */
+.filterbar{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.chip{
+  font-family:'Montserrat',sans-serif;font-weight:700;font-size:.72rem;padding:7px 14px;border-radius:999px;cursor:pointer;
+  background:var(--white);border:1.5px solid #d3d7dc;color:var(--gray);transition:.15s;letter-spacing:.03em;
+}
+.chip.on{background:var(--navy-deep);color:var(--white);border-color:var(--navy-deep)}
+.chip:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.sit{border:1.5px solid #d3d7dc;border-radius:var(--radius);background:var(--white);margin-bottom:12px;overflow:hidden;box-shadow:0 1px 3px rgba(13,27,42,.05)}
+.sit summary{
+  list-style:none;cursor:pointer;padding:15px 18px;display:flex;align-items:center;gap:12px;
+  font-weight:700;font-size:.93rem;color:var(--navy-deep);
+}
+.sit summary::-webkit-details-marker{display:none}
+.sit summary .tag{font-weight:800;font-size:.6rem;text-transform:uppercase;letter-spacing:.12em;padding:4px 10px;border-radius:999px;border:1.5px solid;white-space:nowrap}
+.tag.final{color:#a87f0f;border-color:var(--gold);background:rgba(212,160,23,.08)}
+.tag.b2b{color:var(--navy);border-color:var(--navy);background:rgba(27,54,93,.06)}
+.sit summary .arrow{margin-left:auto;color:var(--gray);transition:.2s;font-size:.8rem}
+.sit[open] summary .arrow{transform:rotate(90deg)}
+.sit .body{padding:0 18px 18px;display:grid;gap:12px}
+.sit .resp{
+  background:var(--bubble);color:var(--bubble-ink);border-radius:12px 12px 4px 12px;
+  padding:12px 14px;font-size:.86rem;white-space:pre-line;font-weight:500;
+}
+.sit .why{font-size:.82rem;color:var(--gray);font-weight:500}
+.sit .why b{color:var(--navy-deep)}
+.sit .copywrap{display:flex}
+
+/* ---------- quiz ---------- */
+.quiz-card{background:var(--white);border:1.5px solid #d3d7dc;border-radius:var(--radius);padding:24px;max-width:760px;box-shadow:0 1px 3px rgba(13,27,42,.06)}
+.q-count{font-size:.68rem;color:var(--gray);text-transform:uppercase;letter-spacing:.16em;margin-bottom:10px;font-weight:800}
+.q-text{font-weight:800;font-size:1.08rem;margin-bottom:16px;line-height:1.35;color:var(--navy-deep)}
+.q-opts{display:grid;gap:10px}
+.q-opt{
+  background:#f4f5f7;border:1.5px solid #d3d7dc;border-radius:10px;padding:13px 16px;
+  color:var(--navy-deep);cursor:pointer;text-align:left;font-size:.88rem;transition:.15s;font-family:'Montserrat',sans-serif;font-weight:500;
+}
+.q-opt:hover{border-color:var(--navy)}
+.q-opt:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.q-opt.right{border-color:var(--gold);background:rgba(212,160,23,.12);font-weight:700}
+.q-opt.wrong{border-color:#c0392b;background:rgba(192,57,43,.08)}
+.q-opt:disabled{cursor:default}
+.q-feedback{margin-top:14px;font-size:.85rem;padding:12px 14px;border-radius:10px;display:none;font-weight:500}
+.q-feedback.show{display:block}
+.q-feedback.ok{background:rgba(212,160,23,.1);border-left:3px solid var(--gold);color:var(--navy-deep)}
+.q-feedback.no{background:rgba(192,57,43,.07);border-left:3px solid #c0392b;color:var(--navy-deep)}
+.q-next{margin-top:16px}
+.q-result{text-align:center;padding:20px 0}
+.q-score{font-weight:900;font-size:3rem;color:var(--gold)}
+.q-msg{color:var(--gray);margin:8px 0 20px;font-weight:500}
+
+/* ---------- regras de ouro ---------- */
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:8px}
+.rule{background:var(--white);border:1.5px solid #d3d7dc;border-radius:var(--radius);padding:18px;box-shadow:0 1px 3px rgba(13,27,42,.05);border-top:3px solid var(--gold)}
+.rule .rn{font-size:.64rem;color:#a87f0f;text-transform:uppercase;letter-spacing:.16em;margin-bottom:8px;font-weight:800}
+.rule p{font-size:.86rem;color:var(--gray);font-weight:500}
+.rule p strong{color:var(--navy-deep)}
+
+.section-h{font-weight:900;font-size:1.3rem;margin:6px 0 16px;color:var(--navy-deep)}
+.section-sub{color:var(--gray);font-size:.9rem;margin-bottom:20px;max-width:72ch;font-weight:500}
+
+/* ---------- faixa de valores + footer ---------- */
+.valuesband{
+  background:var(--navy-deep);margin-top:60px;
+}
+.valuesband .inner{
+  max-width:1060px;margin:0 auto;padding:22px 20px;
+  display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center;
+}
+.val{display:flex;align-items:center;gap:8px;font-size:.68rem;font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:.1em}
+.val i{color:var(--gold);font-style:normal;font-size:.9rem}
+footer{
+  background:var(--navy-deep);border-top:1px solid rgba(230,232,235,.12);
+  padding:14px 20px 18px;font-size:.68rem;color:#8d99a8;text-align:center;letter-spacing:.08em;font-weight:600;text-transform:uppercase;
+}
+footer b{color:var(--gold)}
+</style>
+</head>
+<body>
+
+<div class="topband">
+  <div class="wrap">
+    <header>
+      <div class="logomark"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOoAAACgCAYAAAACV/BEAAAx3ElEQVR42u19eXxcV3n2855z7uyLJFve5Di7HS8JCQkEwiK57a+l6Vd+3Ubha6GUNGwhUAKB9KOF0bSFEkIgpmENO7QEDaWlHx+ELkhiKWlInM2ykzibncSb1tmXe895vz/undFIlndnM+f5ZSJpZjQe3TnPed/3Oe8CWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYHC3IXoJTB7zI50nthywsUS2eNWSzEEMbQaPj/YQBYGBiGWN8A1MuZw5JYGbC0BCNYlRgAMAoMLBxjIfGwUM5MFkiW6JanKCVzEKMol8AwObcmHe45w5nEOqNQXTeN/o1NHOAOezvDWdk7/gBGsCYoRzYWmBLVItjIOfA0Kgmonmkue+j0dXxVGoth8PrNavzCLRCMy8joZIG1EVg2fpkfUtJVQLPgk0d4D0CvNd4zcfhNh/iUuHRfbc3nto8hnkbwEi2XwWkNfbTsES1mOeegkaH+uVCcj5yc/JcE0m/UqvQZaQiLwZ4XSSk4qGQBEgAhqEZ0IZhDNrmsPXBEgFSEAQBQhCIALBBw9WoN3SNwLuh3fuJvZ9Ss/yze6+evH8Q0K1fHvnQq9XA0JgmslbWEvVXPubMEA3mdeu+hz7ds16Hu14rVei1IHlxIuaEQYSmCzQ9AzasGWzAIEEAg4mZ2p8n+xxjMKjTjSXyLaRhIiIQCZKOFAg5gCSgWHUB424j7f0/5VX++ey37vtleyMZzsih8TznrJW1RP1Vs6DIZ0SLoPf/PbrlkjV/4IQir4dQr4jHwo7rEWoNDYJx2WcggUiAmUAUfHhMrZcLvln0EyaAmMFM8z50ZgYDzETEzKTCYUERB6jWPLDXvNOY2tcxs/vb512HyRZhkckba2EtUU9tggI0mu2XLWHooU+kz5JdS66GilwRjoZWG0Oo1g0A44IhAKLWsUtADmoTkgABJm4T1f8eLTYyB89G8Bhxx10AL1CNCAzDDAIDQkTDQjiKUas198JrfKMyNfm5C99XeLxFWBrMGys8WaKechgehhwc9OO/e26K9iW6V1zHKvbniXg4Wa4ZaM94AFNgHAncMlvc/rioJRJxQChuebgt77bT1DFAxAT2nz0HETz1YAvcsacQ2ICIpRROPEKoVhtFuI3PT+9+9BOX5rBv4d9kYYl6yri5P3gNwudkzno7OZEPJOLh3mLVwGjjMZEAgwKPlufbKQYAA4IBiASRUooQUgRHAEwMYzpugQkmIkhJoEBMMobgGcDTjKZrAMCDT2LhK1Mdq4LnLRIGsRZCOMmoQKna3GeatY8+8KPHPjuYR5OHMxKDeWPPYy1RTwkruv3TK3/TSXbdEItFLqzUDYw2LkASgOgwjHNEZfbJSaTCIUFhRQAblCqex+ztgtGPS/Bj2nj7teYnJWMaMGXW2jQNy3DECRlQWhDFiUUfKbEKJM9kiDNJyNXxmFIggaYH1BuGAfbALEAk5q8SCgJkZmYYKaVKRAiVanVrszD7vk3v2v9jwD9Wskc6lqgvOIxkoTbn4P3sBiR7l5310VA4djWEg3pDuwBLAgn21SDieRotaxCJaFiKkASKVZfJuA+wbvyEtPdzXapvNf8z+cSmPJrH874efyMijctWnkEkL9Ii3C+keiUJZ2My5qDuMhpNo9kXmAT7Vn6BcfeteyQiHeO5cKu1LQ//8tEPvPYLqI5k+9WREjMsLFGfd4LRtk8tf2mkq+cr0Vh0Q7HsaV/rIUE8d9pJBGLAEFiTEE48ItBouPCajbugm99Fo/rDf7pm4v6FGUaczYqFaYEL38voOAjoR+s5oxgwuQXphsOAPH/LygtlIn45C/VH4XDoAqkUylXNgPEYpOZ5xcHRTxDDIhVXslKu3lcrTV75ondObg3Iqq3QZIn6/I5Hh7JEuZzZ8blVb3Pi3TcLFQo3Gp6L1oL3RaDgfIUAZk1CqGRUoFJt1kg3v+tVpr+4/p1To/MtdL8a2DjGGAfjBHJ0GSBkQQhyhjstYLYf6o8zK35TxFNXGXJeG4uHZbmqATZe4KaDiRlM1BHKepGwdIxuVhul0rs2vn33l5izAsixPcaxRH3eIZuFyOXIAIwHbz3z5kRX6i9KNTAbo4lIBm5tcOLCAsyaSVA6rkSt2iixW/+yWy18ZsM7Jx9ufTwj2VerZyEHlzgLGkW/6CTt9n9Y+mIn0fUuyPCfhCMhVa5oHRhTATpIc/JIkIpHiCrFwsfWX/X49cxMQ0NENknCEvX5Y0kDIeXf3oLY2pet/WYylfj9UtVzmVkyE82pRG2LamIRqbSn4TXrX3Fn9n9k03uLjwD+GWUeeTxHxx40PAyRyWSZyHeRd/zDkktUcslQKBL9HVcTmk3tgnzvgAhgpiC+NkxCmFRMOqVC+bb7b3/4jYN5NK3IZIn6vCLpSBaJVWes/X4yleyfLXsNYhPyPds5LxfMBiCkE0JWyrX7vMrstevfsX+k5dqOYsw8XywQZyHQkd744Of7MjKSuiESjZxZqmoN/wSIGEFucpDHCKJmOiHDldnSjw88uPP3XnkjSpaslqjPvbs7xHzvdRQLb1z7g1Qq8epC2WuCoHw7w2CiwOawVkoqKTSa5eLH9/581wc3fw3153seLWchMJQFUc78dxY93X1n3RBNJa9qegTP1R4JEj5H/ZQo9sNYL51yQsWZ4s+mHtp5+StvpFI2y8K6wZaoz5lwNI6ckmvO/UEqnfr1YtltMuC0cvZArQRb9uIRx3Hrtf2N0uxbN16z93vACyuzh4chqXUm/JnVrwsl07coJ7SkWvNcCCFbFpVBTGAiwE0mnFC5WBrZO/bw5aNnZJtDQ1ZgOh4IewmOf5MbHeqXlMsZWn3219JdyV8vlt0mAKe9A85tg146rpxmrfLL8u49L994zd7vjYz0KwbohZR+R4PQzKCRbL/acPVTt1X27H6F16jdl0w4DsxcTaufFQUG4BRKXjOZTm1e8apz/jGXy5nRoX7J1kBYi/psYWSkX23ePOaNf/b0j3Yv67l+tqQbAEKdglFQe+alEo5TLpT+7xMjO//3b30TlVYixKnw9991PdLxtev+KZmKX16suC5AqmVRgxXGbIS3NC1CkwemP7nxbU+8h0f6FW22SRGWqM+SCzh+y6rBVG/vtysNdo1hCcw7W2Qi1l0J6RRmSl8776pH3wQQD2dYDuZPjST2ltueAeTffvHsW5Pp5JuKVeMaJtkialB+x0KwTkSEMzMxedX573jqSzaDyRL1GRdWKAczfnPy3FDPmrshnJjn+QIoOgq3AbhdSRUqzcx8Zd1Vj1/J2awYQg6nmpiSzUIMDfn1rA/desYtye6ed8yWdRNgJ1hizCASZFgKYkHGrU9MvXzTtXvuHc7glNm0bIz6fCIpQNiYIc5CUWLVN5xQOOl5mluVJ3PFaOylEypUmCl+d91Vj185PJyRGMqdkt0R/L+JwMMZue7NT1xTmCl9KRmTIYAXWEsSnmcgVSgiUumv//e1iCKTwYLyOwtL1JPh6/mlag+sPOuv0l2JS6t1rwmQ5E7fhFnHoo5TLpZ+tu+nj/wJZ7NifDx/SiudRGBk8mZ4OCPXv3nnm0vFyg+SsZAD5tZZK4PBJISo1V03nY6dn1p7dm5wMK+Rz9g1aF3fk8lR302776bu8+PL+u7yWAljjCD4rRX8Mm424bASXrP29PTTD17y8r/C/l+lg37/vJX57r+kVPK89Xc6kcjael17TEIKPzWZAWKSpB3SsjKx/5UXXHvgF7b43FrUk4dMBgCgUku3hMKhEBs2nRsdgVlJwTBN9qYn//jlf4X9PAx5kklKJ/l2cnf9HEw+T+KSG1Cozk5eYbxmQykBAhuaa9lPbAyUo4RMdm8ZzkACGWs0LFFPgqUYzsjBwbwe/9xpV6TS8c3lqucxoHx3lv0TfkAnYqRqhUJu43smfzqS7Vd0cq1ES1A+iTcCkBVAvwIy8mSQZXAQemSkX1107cS99VLhvdEwKQCGg2jUv2YkKzXtpVOxl2zcvPqNg4N5zcPWBbau74kKSFnQzh44XvK8+yLR6NpGQxsOQi//GrKORpSqVUp3nrf7kZdjY4ZOcmuSzkKV2Dzdav73R/saAOABixWeZySQZ+CEPAEaCepxx28990eJVOo3q7Wm58fzvjBOYA6FBNVrjadmJg9sesX7J8utNk521R0MZS/B4dEqAN/++TPfkEpG1xUr2iNABguZQMwEQdptum559mrKwQwP5+XgSSVpRgB5Sq95yfdYRi8EuMlMwq81R6sr/lwjUOY5WgY+J7da/TKz39SXmsymQOB9xmtuhdf4udi3+xcF5Gf9F8kKIIfjJCwPYMwAIFOdvboRCt8npIoaYxjtvqYQjabxUsnoGlNPvpWIPj6S7VewZ6vWoh7P9WFmPDFE4eqaddsi0dhZzaZnABK+t8tEYJ1KKDV9YOaW869+4p0n/yC/XwFjXmr1RZ9UyZXvNkaDOj42nvchLjSac3dxx6Pzexb6ShizB/Yae9mt386V6S+Uph+5o8PCHpcL37oW93/ujOzSpd1Ds2XtF5/7/RUJzEYqJdxG7Wne/eD6jUOozI3isOiEtJfgcAsN6szNOfO2K1YOJrvTV1XrRre7HIAgAFZKiEatMd0s7L1i+WVu7Qns4rGxk7XQApIuXz8oEytuYsNNGENgw4AxYAMYw34IaBhsEHxd7LbYY4bZGLAxRGCSoZRw4hchHL8qnFx+oSLscOt37POt69gxv/uvju5iAOJFZvbupur6UycUSmtjgrABxBCkNXupZKi7KUKPLXtJYetAtl99bWyXrbCxYtLRYwBZfwREKPkOz0gOWnB2kJBNLCKE16h++sL3VQ4MoP9klnEJYMxLLj1zLcWX3QohNGAkiETr1hpM4SdcEJG//tsIvhcBL/wbdd4giCBBkAAEWBs2rktSGRXr+T1nyTl3JFdccB2QM/BrTo/JAyMCD6BfrL8epWa9/rFICATAtMroyU+zhKfBwgm/nQEaGBq1xzSWqMcQZGUhKJcz459ZdVE4EnpZrWGYg658/jJjI4RUxVK9wMWJzzKDRv247GTFpQQgLOIr/kmEYik2GuS38eSD5K6WpMXze293/g/EB8tkoAXUIwKRAjMZ7XokwxGVXnljas1LvuanBB47WQdyY5oZVCw98ZVCqbbHUVJx0Dbcf7skanVjwpHwxTu2LLuUiHh42Hp6lqhHKyIFM0kRir8hHnUEWGsEheBBWYhORIlM0/32pvdX940O9cuTZ037JZDX6dWX3Cwi3Rezdj0QCe6MOnkeDedpDoxgIg3Ib3bY2W2p/X3A7IOc9DYXJbNmNqapYr1/mjrtpf8KcBjIHtMZLAE8OtQvX3k9SuzWPxcNExGg2zM6/GtqIhEHiCXfCAAZ/1zVwopJR7CmQSugx7OIVE9fvyMaCZ/h97ptNaZmAGQcqYlK+156ztWTW4czECcnwdyPS5MrNrxRpVZ/lRkuYFSg3s6bX4GF8ytaPx88CQOt6vV5n3rrD+2YR+PvAK2G24HvAHZJhkK6Ovkvxd13/kEgMB313JmgNzDfc1NPX6Rn5YMQTpxg2LDfxkWAOeSQbNSbe8zuHes25VBuvTW7Gq1FPSTyw/51qS1bfWk0Ejqj6RrD7WvFILCJhqVsNty7z7l6cisz4yRVgQhgzEv0rNkgYks/Awri0pYO2koZmKPm/DFPB1nNdis1Osho8gKxuMXiFpXJ/7WgqtRh3WzKWM/vJ1e96CO+Cnz0CQpEYOasuOi900/Da/xHPCIJ4PYcWAaE6xkdjzmr0LvilQCAYbs2LVGPgN7eft98Kee3IyEJMM8bM0gEE1KANI1/BsCjQwMnI6YiIEOrgahM9t0mQvEYGw8HzYTpdFaZDTM0M2uADZg7v/dvYA2wZoY/UxXwH/dvbeLOudVty91BfiIAio3xZGzJ/0kvXzcQkPWo/+7RoZxggIzXuI1Zo9WZEYFAR4BRSjKFYr8LAKPj/dbbs0Q9ggAy4CuP5IQGmh4fFCIwhKxUm5rqldsBYOCkiEh+XFpcffFnRLT7fNaeR0RynnvJQa5sq9OLdGTrBuFIqFD7Z1IhSTLsPyaD+4UjSSjlf5UiOCbWLetMh8tyIvIb+asQONzzGQARYMNRi0sDQ9AEcHlm9r8q1ca0UkKB/U2H/UNp2XBBEKFf4yzU5txPPBuazcFmJi0aTxHvuCG6yrDcVHcZgdvbYqwJh4SsVeoPHpiaGAeAoDn2CceliZUbr5KxpX/G2nMBqEO8ql+Gwiy82uzdbIwbxKDcYf8IICbmoFNpq4MTMQBBQkQFiT5SoaVChYUxGmCjETTW7pwlF7SsCChFwmjPk9Hk+mTfBW8pPZ37VOu9H437OzyckZcO5qe2f9H7eSQU/d2yNoY4UHgZ1HANSyXP2dbVcy4wvYOzoBO/tpaop2iACgFAI9l1fjTqxJuu8YiguE0CNmGHZN2YX2zOwTsJmUgSGPNiS9e8WEaX3gIiDTZyTsdZIP0xNIRSurRvS3nPPe8+3n80mUwuoUjfxYimXscq9noRijqsPQ+A7JhSPs8hDswfgYjJSVwHLP8SMFbFoilRi4UUBwgASfbGJJnLmckAkNQekcVeIhpyZmvJS4HpHb7yPmaTH6zru9hqCuLTUPTCkCOCs0lqx1TBaQKM17j75MSlWQaQduJ93xKhWNiPS4N+wAfZUmghHcX12TvLe+65Dtms8LOGmI7tRiiVSlPFiQf/fXb3nVc2C7sv43phK0mlAPjHUHzwqY6vLJFgbbQMJU5LLVvyWv+h/qOKVScmxhgAe279TikgHSXDDBj47rcJisuhhLrULkRL1MOLHqPBwjRiPXdoKwjGlwEkGg0N8tz7AWBikQlqxxaX5kxq9cVfEtHutaw9DyTk4mEiMwlJulEpmsr+1wPkIZejuayhY7m1vPiMBPpVbeqxu2af+O9+U5v5DxJS+QJU+89ecF5LrffCFEm9IYhAj8rqZQb9QgZRat47NTXzedOsPeEIVsmYciJhKQP112MpNvlxrc1SskQ9FFGDRScFTte6ZUIpOJsHSJBseqaq3NnHAGB8/HhjqOC8tO9F18p47x+y9lyihRk5nQeewsB4UlcPvLk0+dhO4NW+9TuBcNxXbsc8/71QubDrjj809dLDEI4A2LTLyw/qa8SSWRNk6BWJxIpef7M4svDTOmRaf/1UacNbdr0t+sCODbqyf3O1VLzRrVfvE9AqFpEKMnTBz96HJBGx7al0KHXvV1lICg7ZR/qhVrxx/bgTjqx1Xa2JIA0TE9g4jpRes757+v4d5132SdS4ozD12OJS6ETv2leo9OoxEg6YDQVlMXORKVGrtEWTdJRX2v8PpT1b33W0As7xbBzpZWt/nVKn/QeEMGCIBfFxy6ACBAMm2Sw99TvVfTt+cKxVNjycka2ZNq1r/9Cnl1xCka7fISF+h6tTf7ruHdM77MwaS9SDF09AuoezSOnTN+6UIWeZ9owmYmmYGICJRqSsV6r3rv/zhy46Sg1lES+GOZFYtUQsOfNuGU2tYe0ZIqKWc+0zgX2iGvaEcpRbm7m7tOuOy4CMPpasoGODT7bUmkvHZKzn1aw9j4C55m3tZAhmYngQynFL+z9Y3nPP3x3P5sEA5YchehfMaLWwru9hMTQUJLl2R7pAnDRBabjv+hIHB/MgmFkAyGY/dKzXj4B+ARCjq+9rMppew1p7fn0rWnHw3HOZDQkldKNcxvTuPwbQDLovPENHFr4qa3T9H/3ciPZ8tvnbGQfvlASEUOf6Bvm4rAQPDkJvzo15nIW46/MXOwBwZzZ81rZbVp/T2jztyrREnU/U4Gu94YTBFDLmIEKwFIAxXACAjRu3H+Mi6pfAmJdadcGHVGzJ5a24lDp6M3QsYyYSBjCCK1NvKZX2POxbrWfSDRwzAJgrxTuMW2e/kmah/9XZY5zBoD7/VweO+32NZKEoB3PJW+92H/xc3+tXbzjzLjjSz1Aa6reVNJaohwggoyHpJznwPLeYuaUq+arosdV4ZHyS9p79GhFbmgPgAazQ4VHOYyqzByGVqUx+rnhg+7eembh0MW8UoNmJvay9IpFoaWgdj7ZyKnzDziTiwTZ3zFbev6ZZsTkH7+6/jZy+86vnDodSvd9wwolugogBAAbserREPdRFYRZE84/9icBEHOT/EB37df6O7unpWy0Sq75OMsRgLajDjjLPq0c3pBxH12fvLTy99dqA5M/aUUUZ5SaBm3O0DMLm4CC1FamCASlEgueyno6epMOQ/jXNmR2fXvWmrjVn3BmJJzK1JtebrmYhaYVdiZaoh4U2pIOsmUCA5WD39yuvSIowAOSPKS5l4SVW/ROFE71sPA1AdAab1ElSoWAa5Yop7fnfAOrPbFy6uFNhgpYzrdB5vsvbWRpgOoPII25gzCBf8YW+Ixtd/eCX1g3Hl/R+2cjwslLFcwn+sC1m2Q0AGLXr0RL1UEStlTURGyKQ3zgkKPMkhvYb//UAQCYzfBRxWUYAY16q78IbZXTJq1i7TWrnDgeNDoIzGN+sCg2wNOWJq8tTux585uPShZsKEEquWkpCpDro2FGzPld2DiIYrQvB33JECbxtRQfzevzTq65YcvYZv4wmE5lyHa7nGQOQAvuVAkRYBgADQwM2hdAS9SA1yV9oSpaZUfVbC/mLVRCYfecXgijpH54cyd0LjjtOe/GgTCx/DwAmIUMQSkBIIpKChBAkJJFQgkiSUI7jVaa+WJp48OvPUlzaKXYJABSKJF8kVESxYT2v/hUHa8AEmvG/GxRHY0Xv/zCWP/TFs7+RWNJ7G4vIikrFa4JZtXZDIkAbAETp4419T0XYpPyD7AmQ2lstlJeYkhSUck07RCMA0BogSUsevAEJXI/SYRIeBJA3oeTStcbQzWhUCzAeQEIAJng9wR3dFzQJoaAb9/c8ffc7S35f3Wc5hW6ZH4iGU1eQdMC6ibbUS0EhXIf36/sC7i6f4wdosUaFc9cnrx/87GmDKp7+eDgaOa1SdT3DmphItftOBI6L8X/uGQYkEWnb7cESdSFPGQBO+yTqD37ZTEpJfa43v+RLG4Zh2c2iqweYLQVnr4stIgbAcZXaP/P09pcANfcQMVxHniAEgOki0AByx5VNcSJxKZDX8a6+C0Q48VoYz+CgdrI81x6YyI9PPf0QAByOpD/5cKJ32bIVHw4n4m/2tECx0nQFkQpSBEFiroEMg8gYBkCJ89+HGG5ECcfcUs26vqc8hocz0i9d0U8JvxOJZmZDYO13VGDXkcLxRGglAGzcfsglxAAwM/NYAag9DeAAgP2L3PYFt/0A9gJo4DhTnk5oHWSzDIBkevVnhRNxmNn4TQkP2lNa70uydsHNyl3+j/OLE7JZf23de/PyTb0rV289bXX3mw1LNF3W1J4ny3Na1TwxDwAoiaVIAnOJKJaoFm0ENZMwhh6KhgWREKFIWIpwWKloxFGhkHR6e8LCiUVfDAC9V/cfzcyXY73xs/f5B2JVLmcSqy/5qoz0XNZKHaR2wfjCmjs2ICGMW9uTmHn0vuDOeaJPLucfYtVn3N3UqL5u9+4Df+3WK3cKYchRJIPOZsFvMoGpQ1FmkJQhrXpjvnRgYV3fhRj1fTgyzV/WqtUDumnKtSbqIDQYXAdTo6hhRLB0gxrLw4GfIYId/ybbD2BsVANkgDETiaw6LbTs9E/LWNfvsvGLx4OehdTqUjhv+2AyIJLwGrfvBaqHSMhnAHhZbroITP8cwM8BfPjBT/ddYGKpT8UikVfXGtoAEH77NSaYYJ4Fs1FSODoslgB4JL/RWlRL1AXYnIMHAPv37PrOihj+34HtcDd/DY1DEe45GsBrTqjzwZhv6BNLTj9PRHuvEKHYNSKUWGqM6wEs29INdZ6XdkycIgj2GjCNma/6jx3+RJmzEKPoF6NDA+Y8yt2//YtJQYIoaMCNuYr8dgGTJwWzcFTMrkhL1KMhbGm+OMI0NDREQ0MAkOPjKG87GaGKSS5Zt07LyB8ZNk3/PsFCAMb43BUCHHxLfmGp71ILaAgVktIJrYZQF5FwXixCsRCzAeumJiIZZOG3OyfNtWBpj2fVJBxpaqVflicf/zmOQp2mHEw2O4YcjZltN3evgZAvqTcN0I5VQSKYncra5VhMOYlYCLWyWg4AvePWolqiHs4SMKhz6gMF3Vhyufnqyon8E8f29AwBeVC8+9ZIvPdVrJvtpKHWVDag4+SzrZb6Ja7UMorUGvGmwcbzmFkE4zLaFPV/LZiSyJ2NRQWzdmGqxaxv2bcfVdL8ACBygKFo8tJELBSpNLRHHU3jWuKvV93/2lIzvkYi9ucE0dfhq1uiWhzCEjwjFvN4tSI/Dowv33iFCKdeZXSjDoaEX3DO81KHuCMzcc4u+nxrVwAwEUH40+nooK2j7ZR2Hpsye0IpR5envlua3PHDYykWH9iYYSAPUOg3hRQgaOZgpIUAOOQI1Ku13RuumbydMGkAfG7bTake37uxtapW9T0MVq9eHT0C4xZa1aNQdLnz59DRs3sDA0uSItJ9A4RgsHEAViAoAE7wVQGQRFAEKIAlERSIVVCpM3cjEu1iU1rc2HNwXBqwWwupHFMv7g03nnyH7/Lm+aj3vMG8fngLwhDOb9SaBhx0j/C3AjYRRwCsf06AeXjLa8Igwqb3FqftKrQW9XCQAHSpEbk8ueZlHwdEyS9wAzHYz9GhIFWnJen4LS/9xSeI2XTaOd+imcCJJLAGiTDXCmOVie1v8Qcv5Q4jDvVLIOclV130f1Q0dbrRTY+IFOYfm1CnsZ5/mnJQtc88u+l/WSSrgKmVfmRISsFuranLE6+bmJzYF7i8R2VNeRgCgzA71Mr+WCx8Rs3l1tT2tq/ObMCu+yMAeHr6dh1kQtNzoANYor6AoIGsKEzk/qVrTXdGxJdcwdoFCTEXUHUqogu9WQoy7hidRO0olSGw14Sul97oP5ATh/d6xnQ4dfY5Itr1bjZaEyCCcVG0SLRL7VFS7X2idSDaIaxibjIUUYdZpc75FgxmaJJSsVvXXnnv68qTO3/in73mj9odzSODQeR5hxO/UjkS5E9tlwEZIUiocqVeFaWJ/wL8rvrIPVOhh3V9TzHkGGCe3f3L1+vy5B0kBIz2mqw9zcbTbLTHxtWsPf9m3OD+4HutvfbPOnie8Qxrz6/zrM58oXRg2y+C+S368AISONy19BMyFIv608aDjvbzJ0R1UnUumWD+GCma57F32NWDW4ICDLgklWK3VtbFPb9XPrDzX461UCCbhcgM5s3DW3pWi3D4f1VqhpnnUhMJ0LEIkdHNn6y/vraHOSssQS1Rj1GRJQLIa5R2vc40ylPCb1ANf8o3BCDa07+Dqd/CP2kgAUL7fvKng/tusVTKNMpTXuHpD/qvcbg4zxdrYivWXy7Cyd81rU72c2WyB5FrIWW5pQN1PsILmvVyq1tDIDcxaxBBSBUy9dltzandrypNPvL946nmGUC/IIDdSPotyUQ4zkZ7cyoVty23cBvfAoDRoVG7Ji1RjxkG+CNZn923S5cOvAHGFURybhLL0e78c2QyAATXi0OVyv4DgbU0hxeQEFbhnk+QdIJhbAvEK1pMuWk9i1rucTtTodNX7/hl9oNEaBAJkkqx1/S84v6b1a47LqsWdt3baiVzTDsdgwaGRvX/fCS5RIajbyvXmBesORZSOOVyY9rdV/q+7/aO2abblqjHg7wG+lVp8uEfupXpHAlSAGkAh1FMaZ5WE5SyGZJK6nphvLj3vs8HqulhBKSMAHImuepF75KR1DrWnu5o0E0gHKw3+6bSH7HI0P5BKTwAHvxZh/7N74Sv2Xe5DZEQwp/wptitN0xl6tuYevxlxT33XDvlJ32IY+nZ28LoUL8kIo52974nlYj2ep7uGAYNMGDiEUHGNL+zKVec5uGMtG6vFZNOAGM+WZ8eG0qveekrZGzJb7DxXIDVIrXUi1kWX770moRq4ToAbqCamkNvoBs42rO6jyJdfwUYA7DobNgyZwlbai8DJAkk5PyEhyDe5I7E3dbzmcHsgj2vBNN8gN3GD0x9+rvl6V07Olxvg+PoMMFZCAyN6Z3J7tN0NH5NuW4MEURL06Igx6FWa2guFz8LABjPW5Jaop5ovDpmAKZGqe/KqBO5l5xYl9GuQSujhw+qmuyUezRJR+nq5L8VJ7bffuREgQwBOe3EXvIRFY6njet6ECQXiaADzYiNP5emvBe6eQ9IzuXSC19aYj+pkAWo6WldFcAUtPcY6fqOprd/R216+ukFsTEfjxVtW1P0i8005o1/oeejqXgoVa64HgKPIDD+Jh6VqlSo3L7p2ol7fREpZ9uuWKKejHh1UNZn9jwZCqWvlum+20DSBXOgwB6qMyGDhCTTqDS4duD9/jo9soCU6F37ChFJvYG1p0GQixVPt1phA8SstdDFA39amd75n8e5FxEwIP0NKX9CcSIPQ9LgmDf+qRW/HUsm/rhU0d7CuToMIq09iEbpBgDI53O20bYl6kmMV/v7VXFs7NtdTuw1IrH8z4x2PQCyw6lEh6Tqt1ghoXSjtKU09cRDR5l2RzK65CbhhMl4rp8O35ErPy82ZhiSSnqViR9Vpnf+Jy5+i4O7Vy7y+h3Nwvv9mls/fXYZ+xsHGQAnnKqXzUJgPMv3ZHNdMpX+vGckM2sSfoOpluqsEzHpFGZL/7XpnftHA2tqRaTDLQh7CY5HgMsilfpSFy054wERSqxg4zEoaCgyLyxkJqHINMsHMP3AhkLh3QX/fPZQgolP4uTy8/9MpVd9BTA6OHPkVlKC32uJ53XUZ+2yW9z90urko1uPdVjTSY8RRvoVbR7ztt961rdT3V2DxbLnMoQS4Fb2EwMwIamFV5p4+bq3779zeBjyOSoXfCEtOotjd4G3U7H41LQuT/8F2AiQ6EhDaiUVEILWvQL1wocKhcIMMCoOTVL/OCadTneJaOojfjrRXFOvBe3qW1U9moQUplG87flE0vtvWfOudHfXYKniuRTE1tR6x8w6GVOqXql+a93b99/JwxlLUkvUZ9AFRkaWJ7Z/R1en/i1IhPDmmMQAYISUytRm7yrsfeDLR+527x/H6NiZH5SR1Eo2WvvJFAsUpDk7yhBCmGa1JsoTHzxy7PvMYiQLRZvHvHu2LN8c60rfVK4Zv1OEmTs4AjMrJUWlUpv1Zmb/khlklV5L1GearAwwUWnyL3SjXCYhxQKXFMZrQlen3ou5FEE+9OeQNz0952xQse5r2Bjd/mx48RiFQQYQghvlWwuF3Y/7RH9u5oiOZKE25+Dd+/GlaxM9S/MajtTaUMvPDcaBAICJhSHdavn6F/3l9FPIZ+zsU0vUZ8MFHhSFwq4nTGXmb/xqEDL+9FB4JKUyjeJ3/ST2ozmOAbuJJZ8IOi50no4ulBM4OI4RplGa0YUnP+JLTc+NZeJhyM05ePf8XbQvvmzp95UTXuK5niYi4Sfc+0e4zOwl4koVZ4r/senq3V9YOMjYwhL1mbSqBsjI0v4Hbtb14v0klQKzR0IK3ShXUd/3/iOTKDiOWbbp91Uk/VusXY25fro015aQO4payAAkuFH8WKVyYL9/rPLsW6aRLBQNQt/zd+hLrF7z76FI7Nxa3fNI+CRtNy5nNo4jRaNWm9LV6auY2bq8xwh7PHOCBiX46nr16Xc7TuzHIGGIEDKN0k2liScfBQY649dFBSQAMRlL30hCstEetToytJ7Rce4DBmv4qYhPhffuvQVBGdxzJRxtvSF5bmL5qu870cTaarXpEgnF89osMQspjCO0U5ycftP5757ZzatIUs4KSNaiPgfCUmX/QyO6UbxNOJGQqZceKT391Mf8fN7DkahfAjmTXHnR+2UkfTZrrf1Km3bnA+6s7W7JSGBDpjb7NxOYKAdtQ/lZ3JloJCDpvZ9cfmlq5WljKhJfW625LkiohXsYQXjpmHBKs8UPnP8X+//vSLZfkVV5LVGfO2EJpMpT15tawdVu42+AiXKQZHAYAWlMh9OnnyGiqeuYjQZxu4M8L2K3maEhlNS14o7yge1fPfJGcHIxPAxJIN68eczb9tnVf5LsXfpjcsIra3XPg99xYp6zQAw3nZShmanZWze9fdffj2T7le1/ZIn6HAtLwMzMY7t18ek/Spin/9m3g0cWkCLp5TfIcCLOvGAWErdD1DZL/eE3LnF95kPwE/ufla76zKCRbL8aHIT+wWs4/NAXz/xkvHvpNz0OxZoNf2xW0LKw06d300kVKswUvrvxrY+9lYczciBnS9iOFzYz6eRfz6MgTquj4LrNodRpPwYJ3VEdQ4xW27Egt973gDVJpXRl6o7ik7+87Mh9lk4OQUeH+mXLCu7Y0n2ZSvduiSYSlxTLWhOY0E4NJH8qnf+Om10JFS4Vi//+2D07X/s/PVkXyCFnj2KsmPQ8EpdaCiwfYXN0ZKRnC6kQjNdsF+HM3z3n0u5BRPBcUKPw1zhyn6UTQjYLMYB+QTTmAWPejhuwSi09+/1wotc4oZAsll0XEKo14HnuT2cA8NIJJ1wuFn84/cOdf3h5nhrZbE5YklqL+gJDYE1XXvCucHrVFmOMB0DNJfD6jbI5aM7g38mahFKmOnl74cm7fvuZSBVkBiEPkUcGg8H55tYPoze+fM1bpRN/VzQe7S1UNMOYoLSPOl0IBoNJsOlKKmd2uvDNfd949E2bx+Bls7AktRb1hagJbODe3tNXNCLpHDM6CsJbwwf9noHULrBmZiJir6ZRm/1AIF6dHGIOgUbRLyY2LmOivAaggTy23ZQ6J5TqeROc6Jvi8cjKSgMoVjyX2O8H3BExI2jIZIQUIhGGMzM1c+OGNz/+fmam7BBZklqiviCtKQE53Yhc/BEVSXYZzw3qNLntPC6cRsGAJpKOaZS/WZh85J5DWVNmUD4PkRk/2OXObwRlAIyOg4B+DGDABEXa3Bo2dU8WXeFlfb+mItE/MTL0mng8Eqs0GMWKdtkv41Pc2d1wzrf3wmHlsG42SlOz12y4+qkvMmcFQGxJal3fFyIkAJ3oPusVzpIzfgrhaEDLIM7rqJKhVjpP8KOAcWsNnnri/GJx92Nojfo+Qdz7XsTDa5aeJyLRS1g6vw4ZeWUk6qyUQqBSN2DDPkH9dxaMtvGr7QIf3YAI6biU1XJ1R3F2+s8vvvbAL2xqoLWoL/ANMctATsjU8i2kwmR0kwDR7gTf7oPme70cOMKGSCpulL9QLD75KDB4UA/g1hMf2BJfFgunzilMlKabzSZCoRBCIcCJxJy6oKVRR6S1Rp9x1LnSiW4AyfOklKtjUQfMQL0JVOtGEzwDIsnB2mCe61bYnjcFeKGQDDlCo1osfPmp+x997+YtmPWTGfL2nNRa1Be2gJTqu/ADMrniw9DaDYhA/pykjgNUbvWqZyYhwc1qwT3w1PpK5fEDwec1z5oOD2fk4GBeb/vCWbf1Lk1dMTXT9BgswCAhCEIICjkCjgKEIDAJaENwPUajaZiIPT/OJAkQETG3yE9BgBxEzsyGDUmhklGBarX2iCkX3nfeO/b+q/8+bPG3tainCIxhrXh+RNpOb2AsbGhoCFC6PnNjpfL4/sWaX3MWApm8Gb+le2M4Gv2D2TI0KaezCyEZgBseTN1lELFh6FYjfUEgYvYziggL+3RSMPuFGQzDIJlOKFWtNarVmcqW4qNP3HDJDSjwcEYikzdElqTPJGxm0rOCvAayorz3vht0bfo/SSnH77vb7gVBHfMQ/R7AQkpdL+2O7t32qUOlCuY3ZnyL7HR/KBIJO8ZoBht/6oVh32/1/xNEkMxQwU1iQfNuXuBmEdgQ2CMSIhl3lIJnqqXCN+tTey9Z+5YnPuCTFJIG89r24rWu7ym2KTJHe1b3hdNn3UNOrIfZAyDmKtnm/u8RoExl75WFPdu+spg1HR6GzAzCPPzZvgtUsvsu10hi08oV7vhg5+ZB+baxszc4zx0KBTbUAGwYJMMhKSIOoVJtlFg3v6NnD9yy4T2FrQDQYUUtQa1FPfU8X2BQ1KaffsorT7yVjScAaQ7aMZk1CSl1o3B/Yc+2rwfWdBGBJgMC2FOxv45GQoqN4UUHXCxgLTO1yuYYjMBqsgcAIUfKZFw5EcXCbdS3VYrTH6pPPXLhuit3XrnhPYWtw8MZyVkIa0WtRf0VgG8dEysv/HIovfJNweAn1dHMwRCz5OKTvzd74OHvLXZuylkIysFsvXHFhuSKpXdrIwXzXOsTdGYjtAQrnpvkxiCpJFHIEZACEGRQrmgwuw8JbvxIV6r/8sA79/90MFCYeTgjMZ5n2zbFikm/QhjTQFY49U9da8KxzRROnc7GM4Hwq0k4SlenRosHHv6eb00X6Xe7MUOMPO1IR/9+5ZJIZLrkQQrVpjrPb1sKIj9jwTDgaYNaw4PRmK67+nE27jZpmnegWb+jfP/E+CVfgNv6Z0ay/WoUY8aei1qL+isK30qml6/9NZHq+y+G4wFGgIihXaFLT11WOvDIHQiSJBZ7hWwW4g+7V7wmkoitaXi8UkqxjA0vYYbwJy6zIfJ7/wkhZsBmShDtMV59H9cajwkzufu86zC58HVHsv1qYuMYDw4etrDAwuJXyQUGUn0v+nj3utdw17m/Ues+77c5ufrF+TkyP9PbNIGHM3Ik2684C8F247YW1WKxa58RQF6l1rz0ThVfukk3ynUz8eRFpdLjO7FIcsNCDA9D9o7308AAMDoKDGxctqgFHB0/0H4OMIYBwGAIbAUhC4ujgwSAdHrVhd3nbOZ034s/9axZU4sX3kKxeM7AAGSjUdobks5USFS/VS3NTgPbYeNDC4vnH+x5toXFC4isVjOwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLA4qfj/v+nS6AOkdOAAAAAASUVORK5CYII=" alt="Prosperar 360"></div>
+      <div>
+        <h1>Prosperar <b>360</b> · Treinamento de Atendimento no WhatsApp</h1>
+        <div class="header-sub">Comercial · Lead receptivo · Setor de som, iluminação, LED e estruturas</div>
+      </div>
+      <div class="badge-sla">SLA: responder em até 15 min</div>
+    </header>
+    <div class="tagline"><b>Estratégia</b> para decidir. <b>Estrutura</b> para crescer. <i>Governança para permanecer.</i></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<nav class="tabs" role="tablist" aria-label="Seções do treinamento">
+  <button class="tab active" data-view="fluxo" role="tab" aria-selected="true">🧭 Fluxo guiado</button>
+  <button class="tab" data-view="situacoes" role="tab" aria-selected="false">💬 Situações & objeções</button>
+  <button class="tab" data-view="quiz" role="tab" aria-selected="false">🎓 Quiz de treinamento</button>
+  <button class="tab" data-view="regras" role="tab" aria-selected="false">📌 Regras de ouro</button>
+</nav>
+
+<!-- ================= FLUXO ================= -->
+<section id="view-fluxo" class="view active" role="tabpanel">
+
+  <div class="diagnose">
+    <h4>Primeiro, identifique quem está falando com você — <b>essa é a decisão nº 1 do atendimento.</b></h4>
+    <ul>
+      <li><strong>Cliente final:</strong> noivos, aniversariantes, formandos, empresas contratando o próprio evento. Compra <strong>um evento</strong> e quer tranquilidade.</li>
+      <li><strong>Parceiro B2B:</strong> cerimonialista, produtor, decorador, espaço de eventos ou fornecedor. Compra <strong>relacionamento</strong> — pode gerar contratos o ano inteiro. Atendimento prioritário.</li>
+      <li>Na dúvida, pergunte: <strong>"Você está organizando o evento para você ou atua na produção/assessoria de eventos?"</strong></li>
+    </ul>
+  </div>
+
+  <div class="choose">
+    <button class="choice" data-flow="final">
+      <div class="kicker">Fluxo 1</div>
+      <h3>Cliente final</h3>
+      <p>Contrata para o próprio evento. Foco: entender a necessidade, gerar valor e conduzir até o contrato.</p>
+      <div class="who">noivos · formandos · aniversariantes · empresas</div>
+    </button>
+    <button class="choice" data-flow="b2b">
+      <div class="kicker">Fluxo 2 · prioridade</div>
+      <h3>Parceiro B2B</h3>
+      <p>Profissional do setor. Foco: proteger o nome dele, agilidade e construir recorrência.</p>
+      <div class="who">cerimonialistas · produtores · decoradores · espaços</div>
+    </button>
+  </div>
+
+  <div id="flowArea" class="flow" data-flow="final" hidden>
+    <div class="progress" id="progress" role="tablist" aria-label="Etapas do fluxo"></div>
+    <div id="branchArea"></div>
+    <div class="stepmeta">
+      <span class="stepnum" id="stepNum"></span>
+      <span class="steptitle" id="stepTitle"></span>
+    </div>
+    <p class="stepgoal" id="stepGoal"></p>
+
+    <div class="stepgrid">
+      <div class="phone">
+        <div class="phone-top">
+          <div class="avatar"><img src="data:image/png;base64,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" alt=""></div>
+          <div>
+            <div class="pt-name" id="chatName">Lead</div>
+            <div class="pt-status">online</div>
+          </div>
+        </div>
+        <div class="chat" id="chatBody"></div>
+        <div class="phone-actions">
+          <button class="copybtn" id="copyMsg">⧉ copiar mensagem</button>
+        </div>
+      </div>
+
+      <aside class="cue">
+        <h5>Bastidor — o que fazer e registrar</h5>
+        <ul id="cueList"></ul>
+        <div class="alert" id="cueAlert" hidden><b>Atenção</b><span id="cueAlertText"></span></div>
+      </aside>
+    </div>
+
+    <div class="nav">
+      <button id="btnPrev">← Anterior</button>
+      <button id="btnNext" class="primary">Próxima etapa →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SITUAÇÕES ================= -->
+<section id="view-situacoes" class="view" role="tabpanel">
+  <h2 class="section-h">Situações & objeções frequentes</h2>
+  <p class="section-sub">Respostas prontas para os momentos que mais travam o atendimento. Filtre pelo tipo de lead e copie a resposta. Substitua <strong>[EMPRESA]</strong> pelo nome da sua empresa.</p>
+  <div class="filterbar" id="sitFilter">
+    <button class="chip on" data-f="todos">todos</button>
+    <button class="chip" data-f="final">cliente final</button>
+    <button class="chip" data-f="b2b">parceiro b2b</button>
+  </div>
+  <div id="sitList"></div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section id="view-quiz" class="view" role="tabpanel">
+  <h2 class="section-h">Quiz de treinamento</h2>
+  <p class="section-sub">Teste rápido de 8 perguntas sobre os dois fluxos. Meta para liberar atendimento sozinho: <strong>7 acertos ou mais</strong>.</p>
+  <div class="quiz-card" id="quizCard"></div>
+</section>
+
+<!-- ================= REGRAS ================= -->
+<section id="view-regras" class="view" role="tabpanel">
+  <h2 class="section-h">Regras de ouro do comercial</h2>
+  <p class="section-sub">Valem para qualquer lead, qualquer dia, sem exceção.</p>
+  <div class="rules">
+    <div class="rule"><div class="rn">Regra 01</div><p><strong>Velocidade fecha contrato.</strong> Responda em até 15 min (cliente final) e 10 min (parceiro B2B) no horário comercial.</p></div>
+    <div class="rule"><div class="rn">Regra 02</div><p><strong>Nunca envie preço "seco".</strong> Antes do valor, sempre gere valor: solução completa, equipe própria, pontualidade e segurança.</p></div>
+    <div class="rule"><div class="rn">Regra 03</div><p><strong>Sem contrato + entrada, não há reserva.</strong> Nenhum equipamento é reservado e nenhuma equipe é mobilizada antes disso — nem para parceiro de confiança.</p></div>
+    <div class="rule"><div class="rn">Regra 04</div><p><strong>Tudo registrado.</strong> Origem do lead, tipo de evento, proposta, status e motivo de perda alimentam os indicadores comerciais da empresa.</p></div>
+    <div class="rule"><div class="rn">Regra 05</div><p><strong>Somos solução completa, não locadora.</strong> Posicione sempre: projeto técnico + montagem + operação + desmontagem, com segurança.</p></div>
+    <div class="rule"><div class="rn">Regra 06</div><p><strong>Parceiro é prioridade.</strong> Cerimonialistas, produtores, decoradores e espaços geram recorrência — sinalize na base e trate com SLA diferenciado.</p></div>
+    <div class="rule"><div class="rn">Regra 07</div><p><strong>Verifique a agenda antes de prometer.</strong> Confirme disponibilidade de equipamentos e equipe antes de avançar na negociação.</p></div>
+    <div class="rule"><div class="rn">Regra 08</div><p><strong>Condições especiais não se fecham no WhatsApp.</strong> Exclusividade, credenciamento e descontos fora da tabela são decisão da Direção.</p></div>
+  </div>
+</section>
+
+</div>
+
+<div class="valuesband">
+  <div class="inner">
+    <div class="val"><i>◎</i> Crescimento com propósito</div>
+    <div class="val"><i>⚖</i> Ética e transparência</div>
+    <div class="val"><i>✓</i> Excelência na execução</div>
+    <div class="val"><i>▲</i> Foco em resultados</div>
+    <div class="val"><i>◆</i> Aprendizado contínuo</div>
+    <div class="val"><i>∞</i> Visão de longo prazo</div>
+  </div>
+</div>
+<footer><b>Prosperar 360</b> · Ecossistema de Soluções Empresariais · Material interno de treinamento · Jul/2026</footer>
+
+<script>
+/* ============ DADOS DOS FLUXOS ============ */
+const FLOWS = {
+final: {
+  label:"Cliente final",
+  steps:[
+    {
+      num:"Etapa 1 / 9", title:"Saudação e boas-vindas",
+      goal:"Responder rápido, com nome e simpatia — e já capturar a ORIGEM do lead (indicador obrigatório).",
+      incoming:"Oi, boa tarde! Queria um orçamento de som e iluminação para uma festa.",
+      msg:"Olá! 👋 Seja bem-vindo(a) à [EMPRESA] — Som, Iluminação, Painéis de LED e Estruturas para Eventos.\n\nMeu nome é [SEU NOME] e vou cuidar do seu atendimento.\n\nPara eu te ajudar da melhor forma, pode me dizer seu nome e como conheceu a [EMPRESA]?",
+      cues:[
+        "Responda em até <strong>15 minutos</strong> no horário comercial.",
+        "Registre a <strong>origem</strong>: indicação, Instagram, cerimonialista, Google, parceiro…",
+        "Abra a <strong>ficha do lead</strong> no CRM/planilha comercial imediatamente."
+      ],
+      alert:"Se a pessoa disser que é cerimonialista, produtor ou decorador → mude AGORA para o fluxo Parceiro B2B."
+    },
+    {
+      num:"Etapa 2 / 9", title:"Qualificação do lead",
+      goal:"Coletar os 4 dados básicos que definem se conseguimos atender e por onde começar o orçamento.",
+      msg:"Perfeito, [NOME]! 😊\n\nMe conta um pouco sobre o seu evento:\n\n1️⃣ Qual o tipo de evento? (casamento, aniversário, formatura, corporativo…)\n2️⃣ Qual a data e o horário?\n3️⃣ Qual o local? (espaço e cidade)\n4️⃣ Quantas pessoas aproximadamente?",
+      cues:[
+        "Registre <strong>todas</strong> as respostas na ficha do lead.",
+        "Consulte a <strong>agenda de equipamentos</strong> antes de avançar — nunca prometa data sem verificar.",
+        "Anote o nome do <strong>espaço</strong>: pode ser um futuro parceiro."
+      ],
+      alert:"Data já comprometida? Verifique disponibilidade real (própria + sublocação) ANTES de seguir a conversa."
+    },
+    {
+      num:"Etapa 3 / 9", title:"Levantamento técnico",
+      goal:"Entender a necessidade completa. É aqui que se evita orçamento errado, margem corroída e surpresa no dia.",
+      msg:"Ótimo, [NOME]! Trabalhamos com soluções completas:\n\n🔊 Sonorização (ambiente, banda, DJ, palestras)\n💡 Iluminação (cênica, decorativa, pista)\n📺 Painéis de LED (telões, painel de palco)\n🎪 Palco e estruturas (praticáveis, box truss)\n👷 Equipe técnica durante todo o evento\n\nVocê já tem algo definido ou prefere que eu monte uma solução completa para o seu evento?",
+      cues:[
+        "Pergunte: banda/DJ ao vivo? Quantos músicos?",
+        "Espaço <strong>aberto ou fechado</strong>? Tem cobertura?",
+        "Condições de <strong>energia elétrica</strong> do local?",
+        "Necessidade de telão/transmissão?"
+      ],
+      alert:"Essas respostas definem custos de sublocação, equipe e transporte — impactam direto a margem do evento."
+    },
+    {
+      num:"Etapa 4 / 9", title:"Geração de valor",
+      goal:"Posicionar a empresa como solução técnica completa ANTES de falar de preço. Nunca envie valor 'seco'.",
+      msg:"[NOME], deixa eu te explicar como a [EMPRESA] trabalha:\n\n✅ Não fazemos apenas locação: entregamos o projeto técnico completo — planejamento, montagem no horário, operação durante todo o evento e desmontagem, com equipe própria qualificada.\n\n✅ Equipamentos revisados e em excelente estado.\n\n✅ No dia do seu evento, você tem tranquilidade total: som impecável, visual impactante e estrutura 100% segura.",
+      cues:[
+        "Use esta mensagem <strong>antes</strong> de qualquer conversa de valores.",
+        "Adapte os destaques ao que o lead mais valoriza (segurança, visual, pontualidade)."
+      ],
+      alert:null
+    },
+    {
+      num:"Etapa 5 / 9", title:"Visita técnica (quando aplicável)",
+      goal:"Local desconhecido, grande porte, área aberta ou dúvida de acesso/energia? Proponha visita técnica.",
+      msg:"[NOME], para garantir a segurança e a precisão do orçamento, o ideal é fazermos uma visita técnica ao local. É rápida e evita qualquer imprevisto no dia.\n\nVocê teria disponibilidade em [OPÇÃO 1] ou [OPÇÃO 2]?",
+      cues:[
+        "Sempre ofereça <strong>2 opções</strong> de data/horário.",
+        "Na visita, registre: fotos, ponto de energia, acesso para carga/descarga, restrições de horário do espaço, contato do responsável."
+      ],
+      alert:"Estruturas de grande porte e eventos ao ar livre: visita técnica não é opcional — é segurança."
+    },
+    {
+      num:"Etapa 6 / 9", title:"Envio da proposta",
+      goal:"Prometer prazo e cumprir. Proposta sempre no padrão visual da empresa, detalhada e sem letra miúda.",
+      msg:"[NOME], com todas as informações em mãos, vou preparar sua proposta personalizada. 📋\n\nEnvio para você até [PRAZO — máx. 24h úteis], combinado?\n\nEla vai detalhar equipamentos, equipe técnica, horários de montagem e desmontagem e condições de pagamento — tudo transparente.",
+      cues:[
+        "Prazo máximo: <strong>24h úteis</strong>.",
+        "Proposta com identidade visual da empresa: itens detalhados, horários, pagamento, política de cancelamento e responsabilidades do cliente.",
+        "Registre <strong>data de envio e valor</strong> na ficha do lead."
+      ],
+      alert:null
+    },
+    {
+      num:"Etapa 7 / 9", title:"Follow-up",
+      goal:"Proposta sem retorno não é 'não' — é follow-up. Cadência: 24h → 3 dias → 7 dias → encerramento elegante.",
+      msg:"Oi, [NOME]! Conseguiu ver a proposta que enviei? Ficou alguma dúvida que eu possa esclarecer? 😊",
+      cues:[
+        "<strong>24h:</strong> mensagem ao lado.",
+        "<strong>3 dias:</strong> ofereça ajuste ao orçamento.",
+        "<strong>7 dias:</strong> use a agenda: \"a agenda de [MÊS] está fechando, quero garantir sua data\".",
+        "<strong>Encerramento:</strong> saia elegante e deixe a porta aberta."
+      ],
+      alert:"Se perder o lead, registre o MOTIVO (preço, data, concorrente, cancelou, sem retorno). Esse dado é ouro."
+    },
+    {
+      num:"Etapa 8 / 9", title:"Fechamento e contrato",
+      goal:"Cliente disse sim? A reserva só existe com contrato assinado + entrada paga. Sem exceção.",
+      msg:"Que ótimo, [NOME]! 🎉 Para confirmarmos a reserva dos equipamentos e da equipe para a sua data:\n\n1️⃣ Assinatura do contrato (envio agora para você revisar);\n2️⃣ Pagamento da entrada de [VALOR/PERCENTUAL].\n\n⚠️ A data e os equipamentos só ficam reservados em definitivo após esses dois passos, tá bem?",
+      cues:[
+        "Envie o contrato <strong>imediatamente</strong> após o sim.",
+        "Confirme o recebimento da entrada com o financeiro.",
+        "Atualize o status para <strong>FECHADO</strong> e registre o valor final."
+      ],
+      alert:"Regra inegociável: nenhum equipamento reservado e nenhuma equipe mobilizada sem contrato + entrada."
+    },
+    {
+      num:"Etapa 9 / 9", title:"Pós-fechamento e handoff",
+      goal:"Tranquilizar o cliente e transferir a ficha completa para Operações e Financeiro.",
+      msg:"Contrato confirmado, [NOME]! ✅\n\nA partir de agora nossa equipe de operações assume o planejamento técnico do seu evento. Uns dias antes, entraremos em contato para alinhar os detalhes finais da montagem.\n\nQualquer coisa, estou por aqui. Conte com a gente!",
+      cues:[
+        "Handoff para <strong>Operações</strong>: checklist, reserva de equipamentos, fornecedores, escala da equipe, logística.",
+        "Handoff para <strong>Financeiro</strong>: agenda de cobranças + abertura do demonstrativo do evento.",
+        "Confirme quem será o <strong>líder técnico</strong> designado do evento."
+      ],
+      alert:null
+    }
+  ]
+},
+b2b:{
+  label:"Parceiro B2B",
+  branch:{
+    at:1,
+    label:"O parceiro tem um evento agora ou quer conhecer a empresa?",
+    options:[
+      {id:"a", title:"Rota A · Demanda imediata", desc:"Já existe um evento com data. Foco: agilidade e briefing completo."},
+      {id:"b", title:"Rota B · Prospecção de parceria", desc:"Sem evento agora. Foco: apresentar a parceria e agendar conversa."}
+    ]
+  },
+  steps:[
+    {
+      num:"Etapa 1 / 8", title:"Saudação e identificação do parceiro",
+      goal:"Descobrir COM QUEM você fala e classificar como PARCEIRO B2B. Prioridade total: resposta em até 10 minutos.",
+      incoming:"Boa tarde! Sou cerimonialista e tenho um casamento em setembro, vocês atendem?",
+      msg:"Que ótimo falar com você, [NOME]! Trabalhamos muito próximos de cerimonialistas e produtores — vocês são nossos principais parceiros. 🤝\n\nVocê está com uma demanda específica agora ou quer conhecer nossa forma de trabalho para futuras parcerias?",
+      cues:[
+        "Registre: nome, <strong>empresa</strong>, função e cidade de atuação.",
+        "Classifique como <strong>PARCEIRO B2B</strong> na base comercial.",
+        "Verifique se já existe <strong>histórico de eventos</strong> com esse parceiro."
+      ],
+      alert:"SLA de parceiro: resposta em até 10 min e orçamento em até 24h úteis (ideal: mesmo dia)."
+    },
+    {
+      num:"Etapa 2 / 8", title:"Briefing do evento", route:"a",
+      goal:"Rota A: coletar o briefing completo E definir o modelo da negociação (indicação x subcontratação).",
+      msg:"Perfeito, [NOME]! Me passa os dados que eu já verifico a disponibilidade:\n\n1️⃣ Tipo de evento e perfil do cliente final\n2️⃣ Data e horário\n3️⃣ Local (espaço e cidade)\n4️⃣ Público estimado\n5️⃣ O que você precisa da gente? (som, iluminação, LED, palco ou pacote completo)\n6️⃣ Já existe briefing fechado com o cliente ou construímos juntos?",
+      cues:[
+        "Pergunta-chave: <strong>o orçamento vai no seu nome ou direto para o cliente final?</strong>",
+        "Quem assina o contrato: parceiro (subcontratação) ou cliente final (indicação)?",
+        "Existe <strong>teto de orçamento</strong> definido pelo cliente?",
+        "Quais outros fornecedores estarão no evento? (logística de montagem)"
+      ],
+      alert:"Indicação x subcontratação define quem contrata, a tabela aplicada e a comissão. Nunca deixe ambíguo."
+    },
+    {
+      num:"Etapa 2 / 8", title:"Apresentação da parceria", route:"b",
+      goal:"Rota B: vender o RELACIONAMENTO, não um evento. Objetivo: agendar reunião ou visita ao galpão.",
+      msg:"[NOME], vou te apresentar rapidinho como funciona nossa parceria:\n\n✅ Atendimento prioritário: orçamentos em até 24h úteis\n✅ Condições especiais para parceiros recorrentes\n✅ Solução completa em um fornecedor só: som, iluminação, LED, palco e estrutura\n✅ Pontualidade na montagem — seu cronograma é sagrado\n✅ Equipe uniformizada e treinada\n✅ Líder técnico designado: UM ponto de contato na execução\n\nQue tal uma visita ao nosso galpão ou uma conversa de 30 minutos para eu te mostrar nosso portfólio?",
+      cues:[
+        "Se aceitar: agende na hora, oferecendo <strong>2 opções</strong> de data/horário.",
+        "Se não puder agora: envie o <strong>portfólio em PDF</strong> (identidade visual da empresa) e agende follow-up em 7 dias.",
+        "Registre a categoria: cerimonialista, produtor, decorador, espaço ou outro fornecedor."
+      ],
+      alert:null
+    },
+    {
+      num:"Etapa 3 / 8", title:"Geração de valor B2B",
+      goal:"O argumento para parceiro é diferente: o nome em jogo é o DELE. Nosso papel é fazer o parceiro brilhar.",
+      msg:"[NOME], sabemos que quando você indica ou contrata um fornecedor, o nome em jogo é o seu. Por isso nosso compromisso com parceiros é total:\n\n🕐 Montagem no horário combinado — sem atrasar seu cronograma\n🔧 Equipamentos revisados e plano B para imprevistos\n👷 Equipe com conduta profissional, alinhada com você\n📋 Tudo formalizado em contrato — transparência total\n🛡️ Segurança das estruturas como prioridade absoluta\n\nNosso papel é fazer você brilhar com o seu cliente.",
+      cues:[
+        "Nunca passe por cima do relacionamento do parceiro com o cliente final.",
+        "Reforce pontualidade e conduta — são os maiores medos de quem indica fornecedor."
+      ],
+      alert:null
+    },
+    {
+      num:"Etapa 4 / 8", title:"Proposta para o parceiro",
+      goal:"Confirmar o destino da proposta e aplicar a tabela correta. Prazo máximo: 24h úteis.",
+      msg:"[NOME], vou preparar a proposta e te envio até [PRAZO — máx. 24h úteis].\n\nSó me confirma: a proposta vai no seu nome (para você compor com seu pacote) ou envio direto ao seu cliente com você em cópia?",
+      cues:[
+        "<strong>Subcontratação</strong>: tabela de parceiro; a empresa não aborda o cliente final comercialmente.",
+        "<strong>Indicação</strong>: registrar o parceiro vinculado (comissão + indicador \"contratos por parceiro\").",
+        "<strong>Nunca</strong> revele ao cliente final valores da tabela de parceiro."
+      ],
+      alert:"Vazamento da tabela de parceiro destrói a margem do parceiro e a relação de confiança. Sigilo absoluto."
+    },
+    {
+      num:"Etapa 5 / 8", title:"Follow-up B2B",
+      goal:"O parceiro negocia com o cliente dele — seu follow-up ajuda ELE a fechar. Use a disponibilidade da data como gatilho.",
+      msg:"[NOME], como está a negociação com seu cliente? Consigo segurar a disponibilidade dos equipamentos para essa data até [DATA]. Depois disso a agenda abre para outras demandas.",
+      cues:[
+        "<strong>24h:</strong> \"Conseguiu analisar? Se precisar ajustar para fechar com seu cliente, adapto rapidinho.\"",
+        "<strong>3 dias:</strong> mensagem ao lado (gatilho da pré-reserva).",
+        "<strong>7 dias sem retorno:</strong> libere a pré-reserva com elegância e mantenha a porta aberta.",
+        "Registre o <strong>motivo da perda</strong> — em B2B, revela também a saúde do relacionamento."
+      ],
+      alert:null
+    },
+    {
+      num:"Etapa 6 / 8", title:"Fechamento",
+      goal:"Mesmo com parceiro de confiança: contrato assinado + entrada paga ANTES de qualquer reserva definitiva.",
+      msg:"Excelente, [NOME]! 🎉 Para garantirmos a reserva definitiva dos equipamentos e da equipe:\n\n1️⃣ Assinatura do contrato [pelo parceiro ou pelo cliente final, conforme o modelo];\n2️⃣ Pagamento da entrada de [VALOR/PERCENTUAL].\n\nFeito isso, a data está travada e nossa equipe de operações inicia o planejamento técnico.",
+      cues:[
+        "Confirme <strong>quem assina</strong> conforme o modelo definido na Etapa 4.",
+        "Atualize o status e o valor na base comercial.",
+        "Combine o alinhamento do <strong>cronograma de montagem</strong> com os demais fornecedores."
+      ],
+      alert:"Relacionamento bom é relacionamento formalizado. Sem contrato + entrada, não há reserva — para ninguém."
+    },
+    {
+      num:"Etapa 7 / 8", title:"Pós-evento",
+      goal:"É AQUI que um evento vira recorrência. Contato em até 48h após o evento.",
+      msg:"[NOME], evento entregue! 🙌 Como foi a experiência do seu cliente com nosso trabalho? Seu feedback é ouro para a gente.\n\nJá aproveito: alguma data nova no seu radar para eu deixar pré-agendada?",
+      cues:[
+        "Envie <strong>fotos/vídeos do evento</strong> para o parceiro usar nas redes dele (crédito mútuo).",
+        "Registre o feedback e eventuais <strong>ocorrências</strong>.",
+        "Alimente o indicador <strong>\"contratos por parceiro\"</strong>."
+      ],
+      alert:null
+    },
+    {
+      num:"Etapa 8 / 8", title:"Cultivo da carteira",
+      goal:"Parceria não se mantém sozinha. Rotina mensal de relacionamento com a carteira de parceiros ativos.",
+      msg:"Oi, [NOME]! Passando para te contar as novidades da [EMPRESA]: [novidade/equipamento novo/case recente]. E como está sua agenda de eventos para os próximos meses? Quero garantir prioridade para as suas datas. 😊",
+      cues:[
+        "Contato <strong>mensal</strong> com parceiros ativos.",
+        "Convide para conhecer <strong>novos equipamentos no galpão</strong>.",
+        "Revisão <strong>semestral</strong> das condições dos parceiros mais recorrentes.",
+        "Use o indicador \"contratos por parceiro\" para identificar quem merece atenção especial."
+      ],
+      alert:"Exclusividade, credenciamento e condições fora da tabela: leve para a Direção. Não feche pelo WhatsApp."
+    }
+  ]
+}
+};
+
+/* ============ SITUAÇÕES ============ */
+const SITUACOES=[
+  {f:"final",t:"Lead pede \"só o preço\"",
+   r:"Entendo, [NOME]! Como cada evento tem necessidades diferentes (tamanho do espaço, público, tipo de atração), o valor varia bastante. Me passa rapidinho a data, o local e o número de convidados que te envio uma estimativa certeira — assim você não corre o risco de contratar mais (ou menos) do que precisa. 👍",
+   w:"<b>Nunca envie preço seco.</b> Transforme o pedido de preço em qualificação: quem responde às 3 perguntas já entrou no funil."},
+  {f:"final",t:"Objeção: \"achei mais barato\"",
+   r:"[NOME], entendo perfeitamente. 😊 O que garantimos aqui é o conjunto completo: equipamentos revisados, equipe técnica presente durante todo o evento, montagem no horário e estrutura com total segurança. Em evento, o barato que falha no dia não tem segunda chance. Posso ajustar a proposta ao seu orçamento mantendo a qualidade — vamos ver juntos?",
+   w:"<b>Não bata no concorrente e não desça o preço de cara.</b> Reposicione o risco (evento não tem segunda chance) e ofereça ajuste de escopo, não desconto."},
+  {f:"final",t:"Fora do horário comercial",
+   r:"Olá! 👋 Obrigado por falar com a [EMPRESA] — Som, Iluminação, LED e Estruturas. Nosso atendimento funciona de [HORÁRIO]. Deixe seu nome, tipo de evento e data — retornaremos logo no início do expediente! 😊",
+   w:"Configure como <b>mensagem automática</b>. Na primeira hora do expediente seguinte, responda os leads da fila em ordem de chegada."},
+  {f:"final",t:"Lead sumiu depois da proposta",
+   r:"[NOME], vou encerrar por aqui para não te incomodar. Se o evento ainda estiver de pé, é só me chamar que retomo tudo rapidinho. Foi um prazer! 🙌",
+   w:"Use só <b>após a cadência completa</b> (24h → 3d → 7d). Saída elegante mantém a porta aberta — muitos leads voltam. Registre motivo de perda: \"sem retorno\"."},
+  {f:"b2b",t:"Parceiro pede desconto além da tabela",
+   r:"[NOME], nossa tabela de parceiro já é a melhor condição que praticamos — justamente para proteger sua margem. O que consigo fazer é ajustar o escopo técnico ao orçamento do seu cliente sem comprometer a qualidade da entrega. Vamos montar juntos essa configuração?",
+   w:"<b>Ajuste escopo, não preço.</b> Desconto fora da tabela é decisão da Direção — nunca prometa pelo WhatsApp."},
+  {f:"b2b",t:"Parceiro com urgência (evento em cima da hora)",
+   r:"[NOME], deixa comigo. Vou verificar agora a disponibilidade de equipamentos e equipe para essa data e te retorno em até [PRAZO CURTO]. Enquanto isso, me manda o local e o que precisa que eu já adianto o orçamento.",
+   w:"Urgência bem atendida <b>cria fidelidade instantânea</b> em B2B. Mas confirme disponibilidade REAL antes de garantir qualquer coisa."},
+  {f:"b2b",t:"Espaço de eventos propõe exclusividade",
+   r:"[NOME], temos muito interesse! Parcerias com espaços são prioridade para nós. Vou levar para nossa direção e proponho uma reunião para alinharmos condições, formato de indicação e cronograma. Pode ser em [SUGERIR DATAS]?",
+   w:"<b>Exclusividade e credenciamento são decisão da Direção.</b> Sua função: demonstrar interesse, agendar a reunião e registrar o contato."},
+  {f:"b2b",t:"Parceiro insatisfeito com evento anterior",
+   r:"[NOME], obrigado por me trazer isso — é exatamente esse tipo de retorno que nos faz melhorar. Vou registrar a ocorrência e nossa liderança técnica te retorna ainda hoje com o que aconteceu e o que já ajustamos para não se repetir. Sua confiança é o nosso maior ativo.",
+   w:"<b>Não se defenda, não culpe a equipe.</b> Registre a ocorrência, acione a liderança técnica no mesmo dia e acompanhe até o retorno acontecer."},
+  {f:"final",t:"Lead pergunta se \"só alugam\" o equipamento",
+   r:"A gente pode sim locar equipamentos, [NOME], mas nosso forte é a solução completa: projeto técnico, montagem no horário, operação durante todo o evento e desmontagem — com equipe própria. Assim você não precisa se preocupar com nada técnico no dia. Quer que eu monte as duas opções para você comparar?",
+   w:"Oportunidade de <b>upsell natural</b>: mostre a diferença entre locação seca e solução completa sem desvalorizar o pedido original."},
+  {f:"b2b",t:"Cliente final tenta descobrir a tabela de parceiro",
+   r:"[NOME], cada projeto tem uma configuração própria de equipamentos e equipe, então os valores variam conforme o escopo. Me passa os detalhes do seu evento que eu preparo uma proposta certinha para você. 😊",
+   w:"<b>Sigilo absoluto sobre a tabela de parceiro.</b> Revelar condições B2B destrói a margem do parceiro e a confiança na empresa."}
+];
+
+/* ============ QUIZ ============ */
+const QUIZ=[
+  {q:"Um lead chega no WhatsApp dizendo: \"Sou decoradora e tenho um casamento em outubro\". O que você faz?",
+   o:["Sigo o fluxo normal de cliente final","Classifico como PARCEIRO B2B, dou prioridade e pergunto se é demanda imediata ou interesse em parceria","Peço para ela ligar para a Direção","Envio a tabela de preços"],
+   a:1, fb:"Decoradora = parceira B2B. Prioridade de atendimento e classificação correta na base — ela pode gerar contratos o ano inteiro."},
+  {q:"O cliente pergunta o preço logo na primeira mensagem. Qual a resposta correta?",
+   o:["Enviar a tabela de valores completa","Dizer que não passamos preço por WhatsApp","Explicar que o valor varia e pedir data, local e nº de convidados para estimar certo","Pedir para ele aguardar a proposta"],
+   a:2, fb:"Nunca envie preço seco. Transforme o pedido em qualificação: data + local + público já colocam o lead no funil."},
+  {q:"Quando a data e os equipamentos ficam reservados em definitivo?",
+   o:["Quando o cliente diz \"pode fechar\"","Quando a proposta é aceita por áudio","Após contrato assinado + entrada paga","Quando o parceiro é de confiança, basta a palavra"],
+   a:2, fb:"Regra inegociável para TODOS, inclusive parceiros: contrato assinado + entrada paga. Antes disso, não mobilize nada."},
+  {q:"Na Rota A do fluxo B2B, qual pergunta define o modelo da negociação?",
+   o:["Quantos convidados terá o evento","Se o orçamento vai no nome do parceiro ou direto para o cliente final","Se o evento é diurno ou noturno","Qual o estilo de decoração"],
+   a:1, fb:"Indicação x subcontratação: define quem assina o contrato, qual tabela se aplica e como funciona a comissão."},
+  {q:"Um parceiro pede desconto além da tabela de parceiro. Você deve:",
+   o:["Dar o desconto para não perder o contrato","Oferecer ajuste de escopo técnico ao orçamento, sem mexer na tabela","Dizer que a empresa não dá desconto nunca","Prometer o desconto e avisar a Direção depois"],
+   a:1, fb:"Ajuste escopo, não preço. A tabela de parceiro já é a melhor condição; exceções são decisão da Direção — antes, não depois."},
+  {q:"Qual é o SLA de primeira resposta para um parceiro B2B em horário comercial?",
+   o:["Até 1 hora","Até 10 minutos","Até o fim do dia","Até 24 horas"],
+   a:1, fb:"Parceiro B2B: até 10 min (cliente final: até 15 min). Velocidade é parte do posicionamento comercial."},
+  {q:"O lead sumiu após receber a proposta. Qual a cadência correta de follow-up?",
+   o:["Mandar mensagem todo dia até responder","24h → 3 dias → 7 dias → encerramento elegante","Esperar ele responder, follow-up incomoda","Ligar imediatamente 3 vezes"],
+   a:1, fb:"Cadência 24h → 3d → 7d → saída elegante. E sempre registrar o motivo da perda para os indicadores comerciais."},
+  {q:"Por que você NUNCA revela valores da tabela de parceiro ao cliente final?",
+   o:["Porque o cliente final não entenderia os números","Porque destruiria a margem do parceiro e a confiança dele na empresa","Porque a tabela muda todo mês","Não há problema em revelar, desde que ele peça"],
+   a:1, fb:"Sigilo absoluto: o parceiro compõe o pacote dele com nossa tabela. Vazar valores quebra a margem e o relacionamento — e parceiros geram recorrência."}
+];
+
+/* ============ NAVEGAÇÃO DE ABAS ============ */
+document.querySelectorAll('.tab').forEach(t=>{
+  t.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(x=>{x.classList.remove('active');x.setAttribute('aria-selected','false')});
+    t.classList.add('active');t.setAttribute('aria-selected','true');
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+    document.getElementById('view-'+t.dataset.view).classList.add('active');
+  });
+});
+
+/* ============ FLUXO GUIADO ============ */
+let state={flow:null,idx:0,route:"a"};
+const flowArea=document.getElementById('flowArea');
+
+document.querySelectorAll('.choice').forEach(c=>{
+  c.addEventListener('click',()=>{
+    document.querySelectorAll('.choice').forEach(x=>x.classList.remove('selected'));
+    c.classList.add('selected');
+    state.flow=c.dataset.flow; state.idx=0; state.route="a";
+    flowArea.hidden=false;
+    flowArea.dataset.flow=state.flow;
+    render();
+    flowArea.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+
+function visibleSteps(){
+  const f=FLOWS[state.flow];
+  return f.steps.filter(s=>!s.route || s.route===state.route);
+}
+
+function render(){
+  const f=FLOWS[state.flow];
+  const steps=visibleSteps();
+  if(state.idx>=steps.length)state.idx=steps.length-1;
+  const s=steps[state.idx];
+
+  // progresso
+  const prog=document.getElementById('progress');
+  prog.innerHTML="";
+  steps.forEach((st,i)=>{
+    const b=document.createElement('button');
+    b.className='px'+(i<state.idx?' done':i===state.idx?' current':'');
+    b.title=st.title;
+    b.setAttribute('aria-label','Ir para: '+st.title);
+    b.addEventListener('click',()=>{state.idx=i;render()});
+    prog.appendChild(b);
+  });
+
+  // branch (só no B2B)
+  const bArea=document.getElementById('branchArea');
+  bArea.innerHTML="";
+  if(f.branch && state.idx>=f.branch.at && state.idx<=f.branch.at){
+    const wrap=document.createElement('div');
+    const lbl=document.createElement('p');
+    lbl.className='stepgoal';
+    lbl.style.marginBottom='10px';
+    lbl.innerHTML='<strong style="color:var(--navy-deep)">'+f.branch.label+'</strong>';
+    wrap.appendChild(lbl);
+    const grid=document.createElement('div');grid.className='branch';
+    f.branch.options.forEach(o=>{
+      const btn=document.createElement('button');
+      btn.className=o.id===state.route?'on':'';
+      btn.innerHTML='<div class="bt">'+o.title+'</div><div class="bd">'+o.desc+'</div>';
+      btn.addEventListener('click',()=>{state.route=o.id;render()});
+      grid.appendChild(btn);
+    });
+    wrap.appendChild(grid);
+    bArea.appendChild(wrap);
+  }
+
+  document.getElementById('stepNum').textContent=s.num+" · "+f.label+(s.route?(" · Rota "+s.route.toUpperCase()):"");
+  document.getElementById('stepTitle').textContent=s.title;
+  document.getElementById('stepGoal').textContent=s.goal;
+  document.getElementById('chatName').textContent=state.flow==='b2b'?'Parceiro(a)':'Cliente';
+
+  const chat=document.getElementById('chatBody');
+  chat.innerHTML="";
+  if(s.incoming){
+    const inb=document.createElement('div');
+    inb.className='bubble in';inb.textContent=s.incoming;
+    chat.appendChild(inb);
+  }
+  const out=document.createElement('div');
+  out.className='bubble';
+  out.textContent=s.msg;
+  const tick=document.createElement('span');tick.className='tick';tick.textContent='✓✓ enviado';
+  out.appendChild(tick);
+  chat.appendChild(out);
+
+  const cue=document.getElementById('cueList');
+  cue.innerHTML="";
+  s.cues.forEach(c=>{
+    const li=document.createElement('li');
+    li.innerHTML=c;
+    li.addEventListener('click',()=>li.classList.toggle('check'));
+    li.style.cursor='pointer';
+    cue.appendChild(li);
+  });
+  const al=document.getElementById('cueAlert');
+  if(s.alert){al.hidden=false;document.getElementById('cueAlertText').textContent=s.alert;}
+  else al.hidden=true;
+
+  document.getElementById('btnPrev').disabled=state.idx===0;
+  const last=state.idx===steps.length-1;
+  document.getElementById('btnNext').textContent=last?"✔ Fluxo concluído — recomeçar":"Próxima etapa →";
+
+  const cb=document.getElementById('copyMsg');
+  cb.classList.remove('copied');cb.textContent='⧉ copiar mensagem';
+  cb.onclick=()=>{
+    navigator.clipboard.writeText(s.msg).then(()=>{
+      cb.classList.add('copied');cb.textContent='✓ copiada!';
+      setTimeout(()=>{cb.classList.remove('copied');cb.textContent='⧉ copiar mensagem'},1800);
+    });
+  };
+}
+
+document.getElementById('btnPrev').addEventListener('click',()=>{if(state.idx>0){state.idx--;render()}});
+document.getElementById('btnNext').addEventListener('click',()=>{
+  const steps=visibleSteps();
+  if(state.idx<steps.length-1){state.idx++;render()}
+  else{state.idx=0;render();flowArea.scrollIntoView({behavior:'smooth'})}
+});
+
+/* ============ SITUAÇÕES ============ */
+function renderSituacoes(filter){
+  const list=document.getElementById('sitList');
+  list.innerHTML="";
+  SITUACOES.filter(s=>filter==='todos'||s.f===filter).forEach(s=>{
+    const d=document.createElement('details');d.className='sit';
+    const tagClass=s.f==='final'?'final':'b2b';
+    const tagLabel=s.f==='final'?'cliente final':'parceiro b2b';
+    d.innerHTML=`
+      <summary><span class="tag ${tagClass}">${tagLabel}</span>${s.t}<span class="arrow">▶</span></summary>
+      <div class="body">
+        <div class="resp">${s.r}</div>
+        <div class="why">💡 ${s.w}</div>
+        <div class="copywrap"><button class="copybtn">⧉ copiar resposta</button></div>
+      </div>`;
+    d.querySelector('.copybtn').addEventListener('click',e=>{
+      navigator.clipboard.writeText(s.r).then(()=>{
+        e.target.textContent='✓ copiada!';
+        setTimeout(()=>e.target.textContent='⧉ copiar resposta',1800);
+      });
+    });
+    list.appendChild(d);
+  });
+}
+document.querySelectorAll('#sitFilter .chip').forEach(c=>{
+  c.addEventListener('click',()=>{
+    document.querySelectorAll('#sitFilter .chip').forEach(x=>x.classList.remove('on'));
+    c.classList.add('on');
+    renderSituacoes(c.dataset.f);
+  });
+});
+renderSituacoes('todos');
+
+/* ============ QUIZ ============ */
+let qi=0,score=0;
+function renderQuiz(){
+  const card=document.getElementById('quizCard');
+  if(qi>=QUIZ.length){
+    const pass=score>=7;
+    card.innerHTML=`
+      <div class="q-result">
+        <div class="q-score">${score}/${QUIZ.length}</div>
+        <p class="q-msg">${pass
+          ?"🎉 Excelente! Você está pronto(a) para atender leads sozinho(a). Mantenha as regras de ouro sempre à vista."
+          :"Quase lá! Revise o fluxo guiado e as regras de ouro, e refaça o quiz. Meta: 7 acertos ou mais."}</p>
+        <div class="nav" style="justify-content:center">
+          <button class="primary" id="qRestart">Refazer o quiz</button>
+        </div>
+      </div>`;
+    document.getElementById('qRestart').addEventListener('click',()=>{qi=0;score=0;renderQuiz()});
+    return;
+  }
+  const q=QUIZ[qi];
+  card.innerHTML=`
+    <div class="q-count">Pergunta ${qi+1} de ${QUIZ.length} · Acertos: ${score}</div>
+    <div class="q-text">${q.q}</div>
+    <div class="q-opts">${q.o.map((o,i)=>`<button class="q-opt" data-i="${i}">${o}</button>`).join('')}</div>
+    <div class="q-feedback" id="qFb"></div>
+    <div class="nav q-next" style="justify-content:flex-end">
+      <button class="primary" id="qNext" disabled>Próxima →</button>
+    </div>`;
+  card.querySelectorAll('.q-opt').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const i=+btn.dataset.i;
+      card.querySelectorAll('.q-opt').forEach(b=>b.disabled=true);
+      const fb=document.getElementById('qFb');
+      if(i===q.a){btn.classList.add('right');score++;fb.className='q-feedback show ok';fb.innerHTML='✅ Correto! '+q.fb;}
+      else{
+        btn.classList.add('wrong');
+        card.querySelector(`.q-opt[data-i="${q.a}"]`).classList.add('right');
+        fb.className='q-feedback show no';fb.innerHTML='❌ Não é essa. '+q.fb;
+      }
+      document.getElementById('qNext').disabled=false;
+    });
+  });
+  document.getElementById('qNext').addEventListener('click',()=>{qi++;renderQuiz()});
+}
+renderQuiz();
+</script>
+</body>
+</html>
